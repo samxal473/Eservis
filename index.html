@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eservis Operator Paneli</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="login-view" class="auth-card">
+        <div>
+          <p class="eyebrow">Eservis</p>
+          <h1>Operator hesabi ile giris</h1>
+          <p class="muted">
+            Test ucun: <strong>aysel@eservis.local</strong> / <strong>operator123</strong>
+          </p>
+        </div>
+
+        <form id="login-form" class="stack">
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="username" required />
+          </label>
+          <label>
+            Sifre
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p id="login-error" class="form-error" aria-live="polite"></p>
+          <button type="submit">Daxil ol</button>
+        </form>
+      </section>
+
+      <section id="dashboard-view" hidden>
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Operator paneli</p>
+            <h1>Xos gelmisiniz, <span id="operator-name"></span></h1>
+          </div>
+          <div class="header-actions">
+            <label>
+              Status
+              <select id="operator-status">
+                <option value="available">Musait</option>
+                <option value="busy">Mesgul</option>
+              </select>
+            </label>
+            <button id="logout-button" type="button" class="secondary">Cixis</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Panel statistikasi">
+          <article class="stat-card">
+            <span id="total-orders">0</span>
+            <p>Sifaris</p>
+          </article>
+          <article class="stat-card">
+            <span id="open-messages">0</span>
+            <p>Aciq mesaj</p>
+          </article>
+          <article class="stat-card">
+            <span id="missed-calls">0</span>
+            <p>Buraxilan zeng</p>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="card panel">
+            <h2>Yeni sifaris yarat</h2>
+            <form id="order-form" class="stack">
+              <label>
+                Musteri adi
+                <input name="customerName" required />
+              </label>
+              <label>
+                Telefon
+                <input name="phone" type="tel" required />
+              </label>
+              <label>
+                Unvan
+                <input name="address" required />
+              </label>
+              <label>
+                Xidmet novu
+                <input name="serviceType" placeholder="Meselen: Kondisioner" required />
+              </label>
+              <label>
+                Ustaya yonlendir
+                <select id="master-id" name="masterId" required></select>
+              </label>
+              <label>
+                Qeyd
+                <textarea name="note" rows="3"></textarea>
+              </label>
+              <p id="order-error" class="form-info" aria-live="polite"></p>
+              <button type="submit">Sifaris yarat</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Son sifarisler</h2>
+              <p class="muted">Operatorun yaratdigi sifarisler</p>
+            </div>
+            <div id="orders-list" class="list"></div>
+          </section>
+        </div>
+
+        <div class="dashboard-grid two-column">
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Mesajlar</h2>
+              <p class="muted">Musteri mesajlarina cavab verin</p>
+            </div>
+            <div id="messages-list" class="list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Zengler</h2>
+              <p class="muted">Zeng statuslarini izleyin</p>
+            </div>
+            <div id="calls-list" class="list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
