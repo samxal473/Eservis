@@ -1,0 +1,12 @@
+{
+  "name": "eservis-operator-panel",
+  "version": "1.0.0",
+  "description": "Eservis operator paneli prototipi",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
